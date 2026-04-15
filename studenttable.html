@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <table border="1" rule="" cellspacing="5" cellpadding="10" width="600px" height="300px">
+        <caption>
+            <h1>Student Details</h1>
+        </caption>
+        <colgroup>
+            <col style="background-color: orange;" span="1">
+            <col style="background-color: blue;" span="2">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>S.NO.</th>
+                <th>Name</th>
+                <th>ID</th>
+            </tr>
+        </thead>
+
+        <tbody align="center">
+            <tr>
+                <td>1</td>
+                <td>AB</td>
+                <td>E001</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>BC</td>
+                <td>E002</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td colspan="2" rowspan="2">Unavailable</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <!-- <td colspan="2"></td> -->
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3">Feedback: Good</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+
+</html>

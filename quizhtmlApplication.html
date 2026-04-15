@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #header {
+            background-color: aqua;
+            height: 100px;
+            width: 100%;
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        #footer {
+            background-color: red;
+            height: 100px;
+            width: 100%;
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            position: fixed;
+            bottom: 0;
+
+        }
+
+        /* input {
+            display: block;
+        } */
+
+        #correct1 {
+            background-color: green;
+            color: white;
+            display: none;
+
+        }
+
+        #incorrect1 {
+            background-color: red;
+            color: white;
+            display: none;
+        }
+
+        #correct2 {
+            background-color: green;
+            color: white;
+            display: none;
+
+        }
+
+        #incorrect2 {
+            background-color: red;
+            color: white;
+            display: none;
+        }
+
+        #correct3 {
+            background-color: green;
+            color: white;
+            display: none;
+
+        }
+
+        #incorrect3 {
+            background-color: red;
+            color: white;
+            display: none;
+        }
+
+        #ans11:checked~#correct1 {
+            display: inline;
+        }
+
+        #ans12:checked~#incorrect1,
+        #ans13:checked~#incorrect1,
+        #ans14:checked~#incorrect1 {
+            display: inline;
+        }
+
+        #ans22:checked~#correct2 {
+            display: inline;
+        }
+
+        #ans21:checked~#incorrect2,
+        #ans23:checked~#incorrect2,
+        #ans24:checked~#incorrect2 {
+            display: inline;
+        }
+
+        #ans34:checked~#correct3 {
+            display: inline;
+        }
+
+        #ans31:checked~#incorrect3,
+        #ans33:checked~#incorrect3,
+        #ans32:checked~#incorrect3 {
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <h1>Quiz Application</h1>
+    </header>
+
+    <main id="main">
+        <p>Question 1</p>
+        <p>What is the capital of France?</p>
+        <input type="radio" name="question1" value="Paris" id="ans11"> <label for="ans11">A. Paris</label>
+        <input type="radio" name="question1" value="London" id="ans12"> <label for="ans12">B. London</label>
+        <input type="radio" name="question1" value="Berlin" id="ans13"> <label for="ans13">C. Berlin</label>
+        <input type="radio" name="question1" value="Madrid" id="ans14"> <label for="ans14">D. Madrid</label>
+        <br>
+
+        <p id="correct1">Correct</p>
+        <p id="incorrect1">Incorrect</p>
+        <br>
+        <br>
+
+        <p>Question 2</p>
+        <p>Who is President of USA ?</p>
+        <input type="radio" name="question2" value="Modi" id="ans21"> <label for="ans21">A. Modi</label>
+        <input type="radio" name="question2" value="Trumph" id="ans22"> <label for="ans22">B. Trumph</label>
+        <input type="radio" name="question2" value="Elon" id="ans23"> <label for="ans23">C. Elon</label>
+        <input type="radio" name="question2" value="Mark" id="ans24"> <label for="ans24">D. Mark</label>
+        <br>
+
+        <p id="correct2">Correct</p>
+        <p id="incorrect2">Incorrect</p>
+        <br>
+        <br>
+
+        <p>Question 3</p>
+        <p>Which is the best service based company?</p>
+        <input type="radio" name="q3" id="ans31"> <label for="ans31">A. TCS</label>
+        <input type="radio" name="q3" id="ans32"> <label for="ans32">B. Accenture</label>
+        <input type="radio" name="q3" id="ans33"> <label for="ans33">C. Wipro</label>
+        <input type="radio" name="q3" id="ans34"> <label for="ans34">D. Capgemini</label>
+        <br>
+
+        <p id="correct3">Correct</p>
+        <p id="incorrect3">Incorrect</p>
+    </main>
+
+    <footer id="footer">
+        <p>thank you for playing the quiz</p>
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Game</title>
+</head>
+
+<body>
+
+    <div id="toss-section">
+        <h1>Toss: Choose a number between 1 and 2</h1>
+        <input type="number" id="toss" min="1" max="2">
+        <button id="toss-btn" onclick="toss()">Toss</button>
+        <h2 id="toss-output"></h2>
+    </div>
+
+    <div id="game-section" style="display: none;">
+        <h1>Cricket Game</h1>
+        <h2 id="batsman"></h2>
+
+        <h3>Enter a number between 0 and 6</h3>
+        <div style="margin-bottom: 20px;">
+            <label for="bat" id="bat-label">Batting Section:</label>
+            <input type="number" id="bat" min="0" max="6">
+        </div>
+        <div style="margin-bottom: 20px;">
+            <label for="bowl" id="bowl-label">Bowling Section:</label>
+            <input type="number" id="bowl" min="0" max="6" disabled>
+        </div>
+        <button id="play-btn" onclick="playBall()">Play Ball</button>
+
+        <h3>Last Balls: </h3>
+        <p id="last-balls"></p>
+
+        <h2>Total Score: <span id="total_run">0</span></h2>
+        <h2>Out/Not Out: <span id="check-out">-</span></h2>
+    </div>
+
+    <div id="history-section" style="display: none; margin-top: 40px; border-top: 2px solid black; padding-top:20px;">
+        <h2>Match History</h2>
+        <div id="history"></div>
+    </div>
+
+    <script>
+        let isPlayerBatting = false;
+        let currentBatterName = "";
+        let totalScore = 0;
+        let ballsArray = [];
+        let innings = 1;
+        let targetScore = null;
+
+        function toss() {
+            let value = Number(document.getElementById("toss").value);
+            if (value !== 1 && value !== 2) {
+                alert("Please enter 1 or 2 for the toss!");
+                return;
+            }
+            let num = Math.floor(Math.random() * 2) + 1;
+
+            if (value === num) {
+                document.getElementById("toss-output").innerHTML = "You won! You are Batting first.";
+                isPlayerBatting = true;
+            } else {
+                document.getElementById("toss-output").innerHTML = "You Lost! Computer is Batting first.";
+                isPlayerBatting = false;
+            }
+
+            document.getElementById("toss").disabled = true;
+            document.getElementById("toss-btn").disabled = true;
+
+            setTimeout(() => {
+                document.getElementById("game-section").style.display = "block";
+                document.getElementById("history-section").style.display = "block";
+                startInnings();
+            }, 1000);
+        }
+
+        function startInnings() {
+            currentBatterName = isPlayerBatting ? "Player" : "Computer";
+            document.getElementById("batsman").innerHTML = "Current Batsman: " + currentBatterName;
+            if (targetScore) {
+                document.getElementById("batsman").innerHTML += " | Target: " + targetScore;
+            }
+
+            totalScore = 0;
+            ballsArray = [];
+
+            document.getElementById("total_run").innerText = totalScore;
+            document.getElementById("last-balls").innerText = "";
+            document.getElementById("check-out").innerText = "-";
+            document.getElementById("bat").value = "";
+            document.getElementById("bowl").value = "";
+
+            document.getElementById("play-btn").disabled = false;
+
+            if (isPlayerBatting) {
+                document.getElementById("bat-label").innerText = "Batting Section (Your Input):";
+                document.getElementById("bat").disabled = false;
+                document.getElementById("bowl-label").innerText = "Bowling Section (Computer):";
+                document.getElementById("bowl").disabled = true;
+            } else {
+                document.getElementById("bat-label").innerText = "Batting Section (Computer):";
+                document.getElementById("bat").disabled = true;
+                document.getElementById("bowl-label").innerText = "Bowling Section (Your Input):";
+                document.getElementById("bowl").disabled = false;
+            }
+        }
+
+        function playBall() {
+            let playerInputStr;
+            if (isPlayerBatting) {
+                playerInputStr = document.getElementById("bat").value;
+            } else {
+                playerInputStr = document.getElementById("bowl").value;
+            }
+
+            if (playerInputStr === "") {
+                alert("Please enter a valid number between 0 and 6!");
+                return;
+            }
+
+            let playerInput = Number(playerInputStr);
+            if (playerInput < 0 || playerInput > 6) {
+                alert("Please enter a valid number between 0 and 6!");
+                return;
+            }
+
+            // Generate 0 to 6
+            let compInput = Math.floor(Math.random() * 7);
+            
+            let run;
+            if (isPlayerBatting) {
+                document.getElementById("bowl").value = compInput;
+                run = playerInput; 
+            } else {
+                document.getElementById("bat").value = compInput;
+                run = compInput; 
+            }
+
+            if (playerInput === compInput) {
+                // OUT
+                document.getElementById("check-out").innerText = "OUT!";
+                ballsArray.push("W");
+                document.getElementById("last-balls").innerText = ballsArray.join(", ");
+
+                let historyContent = `<p><strong>${currentBatterName}</strong>: Total Score = ${totalScore}, Balls = [${ballsArray.join(', ')}] -> <span style="color:red">OUT</span></p>`;
+                document.getElementById("history").innerHTML += historyContent;
+
+                document.getElementById("play-btn").disabled = true;
+                document.getElementById("bat").disabled = true;
+                document.getElementById("bowl").disabled = true;
+
+                if (innings === 1) {
+                    targetScore = totalScore + 1;
+                    isPlayerBatting = !isPlayerBatting;
+                    innings = 2;
+                    setTimeout(() => {
+                        alert(`Innings Over! ${currentBatterName} is OUT. Target for next team is ${targetScore}.`);
+                        startInnings();
+                    }, 500);
+                } else {
+                    // Match Over
+                    setTimeout(() => {
+                        if (totalScore >= targetScore) {
+                            alert(`${currentBatterName} Won!`);
+                        } else if (totalScore === targetScore - 1) {
+                            alert("Match Tied!");
+                        } else {
+                            let otherTeam = isPlayerBatting ? "Computer" : "Player";
+                            alert(`${otherTeam} Won!`);
+                        }
+                    }, 500);
+                }
+            } else {
+                // NOT OUT
+                totalScore += run;
+                ballsArray.push(run);
+
+                document.getElementById("total_run").innerText = totalScore;
+                document.getElementById("last-balls").innerText = ballsArray.join(", ");
+                document.getElementById("check-out").innerText = "NOT OUT";
+
+                if (innings === 2 && totalScore >= targetScore) {
+                    let historyContent = `<p><strong>${currentBatterName}</strong>: Total Score = ${totalScore}, Balls = [${ballsArray.join(', ')}] -> <span style="color:green">NOT OUT (Won Match)</span></p>`;
+                    document.getElementById("history").innerHTML += historyContent;
+                    document.getElementById("play-btn").disabled = true;
+                    document.getElementById("bat").disabled = true;
+                    document.getElementById("bowl").disabled = true;
+                    setTimeout(() => {
+                        alert(`${currentBatterName} Won!`);
+                    }, 500);
+                }
+            }
+
+            // clear user input for next ball
+            if (isPlayerBatting) {
+                document.getElementById("bat").value = "";
+            } else {
+                document.getElementById("bowl").value = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
