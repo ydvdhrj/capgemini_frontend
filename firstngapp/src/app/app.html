@@ -1,0 +1,60 @@
+<h1>My First Angular App</h1>
+<h2>{{title}}</h2>
+<!-- <button (click)="changeTitle()">Click here to change the title</button> -->
+<!-- selecr card view/ List view  -->
+
+<!-- <h2>Select List view or Card View</h2>
+<select (change)="onChangeView($event)">
+  <option value="card">Card View</option>
+  <option value="list">List View</option>
+</select>
+<div class="user-details">
+  <p>Name : {{user.name}}</p>
+  <p>Address : {{user.address}}</p>
+  <p>Age : {{user.age}}</p>
+  <p>Phones : {{user.phones}}</p>
+</div>
+<div [class]="viewMode + '-container'">
+  @for(us of users ; track user.name)
+  {
+
+  <app-user-details (onupdate)="parentAction($event)" name="{{us.name}}" [age]="us.age" address="{{us.address}}"
+    gender="{{us.gender}}" [viewMode]="viewMode" /> -->
+
+
+<!-- <div class="user-details" [class.bg-blue]="us.gender === 'Male'" [class.bg-pink]="us.gender === 'Female'"> -->
+<!-- <p>Name : {{us.name}}</p>
+  <p>Address : {{us.address}}</p>
+  <p>Age : {{us.age}}</p>
+  <p>Gender : {{us.gender}}</p>
+  <img src="{{us.pic}}" alt=""> <img [src]="us.pic" alt="">
+  <input type="text" disabled="{{us.edit}}">
+  <input type="text" [disabled]="us.edit"> -->
+<!-- @if(us.gender === 'Male')
+  {
+  <div>Eligible for Posting faraway</div>
+  }
+  @else
+  {
+  <div>Not Eligible for Posting faraway</div> -->
+<!-- @switch(us.gender)
+{
+@case('Male') { <div> Eligible for Posting faraway</div>}
+@case('Female') {<div>Not Eligible for Posting faraway</div>}
+} -->
+
+<!-- </div> -->
+<!-- } -->
+<!-- </div> -->
+<!-- @if(fullTextToShow){
+<div (click)="toggleFullText()" [appHighlight]>{{description}}</div>
+}
+@else {
+<div (click)="toggleFullText()" [appHighlight]>{{description | truncate:40}}</div>
+}
+
+<app-user-details [userObject]="users[0]" /> -->
+
+
+<app-rxjs-demo></app-rxjs-demo>
+<router-outlet />

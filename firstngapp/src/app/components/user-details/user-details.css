@@ -1,0 +1,30 @@
+.user-details {
+    background-color: antiquewhite;
+    width: 40%;
+    margin: 2px;
+    padding: 4px;
+    border: 2px solid blue;
+    border-radius: 5px;
+
+}
+
+.bg-blue {
+    background-color: blue;
+}
+
+.bg-pink {
+    background-color: pink;
+}
+
+.list-view {
+    border: 2px solid black;
+    width: 100%;
+    display: flex;
+    padding: 10px;
+}
+
+.list-itemView {
+    padding: 5px;
+    display: flex;
+
+}

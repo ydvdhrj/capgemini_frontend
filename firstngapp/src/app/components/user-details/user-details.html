@@ -1,0 +1,32 @@
+@switch(viewMode){
+@case('card'){
+<div class="user-details" [class.bg-blue]="gender === 'Male'" [class.bg-pink]="gender === 'Female'">
+
+    <p> <input type="text" [value]="name" [readonly]="!editMode"> </p>
+    <p>{{age}}</p>
+    <p>{{address}}</p>
+    <p>{{gender}}</p>
+
+    <button (click)="informParent()">Delete the user</button>
+    <button (click)="toggleEditMode()">edit</button>
+
+    @switch(gender)
+    {
+    @case('Male') {<div> Eligible for Posting faraway</div>}
+    @case('Female') {<div>Not Eligible for Posting faraway</div>}
+    }
+</div>
+}
+@case('list'){
+<table class="list-view">
+    <td class="list-itemView"><input type="text" [value]="name" [readonly]="!editMode"></td>
+    <td class="list-itemView">{{age}}</td>
+    <td class="list-itemView">{{address}}</td>
+    <td class="list-itemView">{{gender}}</td>
+    <td class="list-itemView">
+        <button (click)="informParent()">Delete the user</button>
+        <button (click)="toggleEditMode()">edit</button>
+    </td>
+</table>
+}
+}
