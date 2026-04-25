@@ -1,0 +1,83 @@
+<h1>Training Form</h1>
+
+<div>
+    <label>Simulate Login - Select Role: </label>
+    <select [(ngModel)]="userRole">
+        <option value="">--Select Role--</option>
+        <option value="manager">Manager</option>
+        <option value="trainee">Trainee</option>
+    </select>
+</div>
+<br>
+
+@if(userRole === 'manager') {
+<div>
+    <form action="#" (ngSubmit)="onSubmit(trainingForm)" #trainingForm="ngForm" novalidate>
+        Title : <input type="text" name="title" id="title" placeholder="title" required [(ngModel)]="training.title"
+            #titleModel="ngModel">
+        @if(titleModel.invalid && titleModel.touched)
+        {
+        <div style="color: red;">Title is required</div>
+        }
+        <br>
+
+        Topic : <input type="text" name="topic" id="topic" placeholder="topic" required [(ngModel)]="training.topic"
+            #topicModel="ngModel">
+        @if(topicModel.invalid && topicModel.touched)
+        {
+        <div style="color: red;">Topic is required</div>
+        }
+        <br>
+
+        MaxTrainees : <input type="number" name="maxtrainee" id="maxtrainee" placeholder="maximum number of trainees"
+            required [(ngModel)]="training.maxtrainees" #maxtraineeModel="ngModel">
+        @if(maxtraineeModel.invalid && maxtraineeModel.touched)
+        {
+        <div style="color: red;">Max trainees is required</div>
+        }
+        <br>
+
+        Start Date : <input type="date" name="startDate" id="startDate" placeholder="start date of training"
+            [(ngModel)]="training.startDate" required #startDateModel="ngModel">
+        @if(startDateModel.invalid && startDateModel.touched)
+        {
+        <div style="color: red;">Start date is required</div>
+        }
+        <br>
+
+        End Date : <input type="date" name="endDate" id="endDate" placeholder="End date of training"
+            [(ngModel)]="training.endDate" required #endDateModel="ngModel">
+        @if(endDateModel.invalid && endDateModel.touched)
+        {
+        <div style="color: red;">End date is required</div>
+        }
+        @if(training.startDate && training.endDate && training.endDate <= training.startDate)
+        {
+        <div style="color: red;">End date must be greater than start date</div>
+        }
+        <br>
+
+        Trainer Name : <input type="text" name="trainerName" id="trainerName" placeholder="Name of the trainer" required
+            [(ngModel)]="training.trainerName" #trainerNameModel="ngModel">
+        @if(trainerNameModel.invalid && trainerNameModel.touched)
+        {
+        <div style="color: red;">Trainer name is required</div>
+        }
+        <br>
+
+        Venue : <input type="text" name="venue" id="venue" placeholder="place of training" required
+            [(ngModel)]="training.venue" #venueModel="ngModel">
+        @if(venueModel.invalid && venueModel.touched)
+        {
+        <div style="color: red;">Venue is required</div>
+        }
+
+        <br>
+        <button type="submit" [disabled]="trainingForm.invalid || (training.startDate && training.endDate && training.endDate <= training.startDate)">Add Training</button>
+    </form>
+</div>
+} @else if(userRole === 'trainee') {
+    <h3 style="color: red;">Access Denied: Only Managers can add new trainings.</h3>
+} @else {
+    <h3 style="color: gray;">Please select a role above to continue.</h3>
+}

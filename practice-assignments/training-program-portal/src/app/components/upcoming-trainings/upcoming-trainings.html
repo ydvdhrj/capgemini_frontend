@@ -1,0 +1,21 @@
+<h1>Upcomming Trainings</h1>
+
+<div>
+    <ol>
+        @for(tr of trainingArray; track trainingArray)
+        {
+        @if(isUpcoming(tr.endDate))
+        {
+        <li>
+            <h2>{{tr.title}}</h2>
+            <p><b>topics : </b>{{tr.topic}}</p>
+            <p><b>maximum number of trainee : </b>{{tr.maxtrainees}}</p>
+            <p><b>StartDate : </b>{{tr.startDate}}</p>
+            <p><b>EndDate : </b>{{tr.endDate}}</p>
+            <p><b>Trainer's Name : </b>{{tr.trainerName}}</p>
+            <p><b>Venue : </b>{{tr.venue}}</p>
+        </li>
+        }
+        }
+    </ol>
+</div>
