@@ -5,10 +5,13 @@ import { truncatePipe } from './truncatePipe';
 import { Highlight } from './highlight';
 import { CdrParent } from './components/cdr-parent/cdr-parent';
 import { RxjsDemo } from './components/rxjs-demo/rxjs-demo';
+import { Pagination } from './components/pagination/pagination';
+import { Trip } from './components/trip/trip';
+import { Fruits } from './components/fruits/fruits';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, UserDetails, truncatePipe, Highlight, RxjsDemo],
+  imports: [RouterOutlet, UserDetails, truncatePipe, Highlight, RxjsDemo, Pagination, Trip, Fruits],
   templateUrl: './app.html',
   // template: `
   // <h1> This is content of app component </h1>
@@ -67,6 +70,7 @@ export class App {
     console.log('after view init user0 is ', this.user0);
     this.list.forEach(user => console.log(user));
   }
+
 
 
 }

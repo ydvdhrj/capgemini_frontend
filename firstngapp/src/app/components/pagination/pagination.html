@@ -1,0 +1,9 @@
+<!-- <app-pagination max="4" (onpagechange)="parent action on page chagne($event)"></app-pagination> -->
+<div>
+    <button [disabled]="num==1" (click)="emitPageEvent(num-1)">Previous</button>
+    @for(num of numbers; track num)
+    {
+    <button (click)="emitPageEvent(num)">{{num}}</button>
+    }
+    <button [disabled]="num==max" (click)="emitPageEvent(num+1)">next</button>
+</div>

@@ -1,0 +1,8 @@
+<p>fruits works!</p>
+Fruit Name : <input type="text" name="fruits" [(ngModel)]="fruit" #fruitInput> <button (click)="addFruit()">Add</button>
+<ol>
+    @for(f of fruits; track fruits)
+    {
+    <li>{{f}}</li>
+    }
+</ol>

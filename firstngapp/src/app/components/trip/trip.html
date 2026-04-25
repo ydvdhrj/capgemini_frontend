@@ -1,0 +1,53 @@
+<h1>Welcome to Trip Manager</h1>
+<button (click)="showAll()">Show All</button>
+<button (click)="collapseAll()">Collapse All</button>
+
+
+@for(trip of trips; track trip)
+{
+<h2><b>{{trip.tripid}} : </b></h2>
+<h2><i>{{trip.title}}</i></h2>
+<button (click)="trip.toggleIndividualCollapse()">(-)</button>
+<button (click)="trip.toggleIndividualCollapse()">(+)</button>
+@if(!trip.collapse || !globalCollapse){
+<p>{{trip.detail}}</p>
+}
+}
+<br><br>
+
+<div>
+    <form action="#" (ngSubmit)="onSubmit(tripForm)" #tripForm="ngForm" novalidate>
+        <input type="text" [(ngModel)]="trip.tripid" name="tripid" id="tripid" placeholder="tripid" required
+            #tripidModel="ngModel">
+        @if(tripidModel.invalid && tripidModel.touched)
+        {
+        <div>Errors in tripid {{tripidModel.errors | json}}</div>
+        }
+        <br><br>
+        <input type="text" [(ngModel)]="trip.title" name="title" id="title" placeholder="title" required minlength="5"
+            #titleModel="ngModel">
+        @if(titleModel.invalid && titleModel.touched)
+        {
+        <div>Errors in title {{titleModel.errors | json}}</div>
+        }
+        @if(titleModel.errors?.['minlength'])
+        {
+        <div>Please enter minimum of 5 character</div>
+        }
+        <br><br>
+        <input type="text" [(ngModel)]="trip.detail" name="detail" id="detail" placeholder="detail" required
+            minlength="15" #detailModel="ngModel">
+        @if(detailModel.invalid && detailModel.touched)
+        {
+        <div>Errors in title {{detailModel.errors | json}}</div>
+        }
+        @if(detailModel.errors?.['minlength'])
+        {
+        <div>Please enter minimum of 15 character</div>
+        }
+        <br><br>
+
+        <button type="submit" [disabled]="tripForm.invalid">Add Trip</button>
+    </form>
+    <br><br><br>
+</div>
