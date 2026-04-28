@@ -1,0 +1,31 @@
+<h1>Profile Card</h1>
+<br><br>
+<div>
+    <h2>add your Profiles</h2>
+    <form action="#" (ngSubmit)="onSubmit()" #profileForm="ngForm" novalidate>
+        <input type="text" name="username" id="username" placeholder="username" [(ngModel)]="userProfile.username"
+            #usernameModele="ngModel"><br><br>
+        <input type="text" name="role" id="role" placeholder="role" [(ngModel)]="userProfile.role"
+            #roleModele="ngModel"><br><br>
+        <input type="url" name="picture" id="picture" placeholder="link of your profile picture"
+            [(ngModel)]="userProfile.avatarURL" #pictureModele="ngModel"><br><br>
+        <input type="number" name="like" id="like" placeholder="like" [(ngModel)]="userProfile.likes"
+            #likeModele="ngModel"><br><br>
+        <button type="submit">add Profile</button>
+    </form>
+</div>
+<br><br>
+<hr>
+<div>
+    <h2>user Profiles</h2>
+    <div style="border: 1px solid black;">
+        @for(user of userProfiles; track $index)
+        {
+        <h3>{{user.username}}</h3><br><br>
+        <p>role : {{user.role}}</p><br><br>
+        <img src="{{user.avatarURL}}" alt="prfileImage"><br><br>
+        <button (click)="user.addLike()">likes : {{user.likes}}</button>
+
+        }
+    </div>
+</div>

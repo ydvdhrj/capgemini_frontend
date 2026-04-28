@@ -1,0 +1,12 @@
+<div [ngClass]="{'border green solid': task.status === 'running', 'border red solid': task.status === 'failed'}">
+    <h2>{{task.name}}</h2>
+    <br><br>
+    <p>status : {{task.status | uppercase}}</p>
+    <br><br>
+    <p>start time : {{task.startTime | date:'shortTime'}}</p>
+    <br><br>
+    <p>memory Allocated : {{task.memoryAllocated | memory}}</p>
+    <br><br>
+    <button (click)="triggerAction()">Action</button>
+
+</div>

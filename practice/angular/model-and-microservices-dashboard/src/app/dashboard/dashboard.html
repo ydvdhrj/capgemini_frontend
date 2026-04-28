@@ -1,0 +1,7 @@
+<h1>Dashboard</h1>
+<div>
+    @for(t of systemTasks; track t.id)
+    {
+    <app-service-card [task]="t" (actionRequest)="handleStatusChange($event)"></app-service-card>
+    }
+</div>
